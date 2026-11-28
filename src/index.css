@@ -1415,8 +1415,8 @@ a.ghost-button:hover {
 
 .contact-cards {
   display: grid;
-  width: min(100%, 900px);
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  width: min(100%, 1120px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 2rem 0;
 }

@@ -26,7 +26,7 @@ import { projects } from "./data/projects";
 import { activities } from "./data/activities";
 import { education } from "./data/education";
 import { competitive } from "./data/competitive";
-import { openSource, openSourceIntro, openSourceProfileUrl } from "./data/openSource";
+import { openSource, openSourceIntro } from "./data/openSource";
 import { hardware, type HardwareGalleryItem } from "./data/hardware";
 import { certificates, type Certificate } from "./data/certificates";
 import { competitiveLabels, copy } from "./data/siteContent";
@@ -313,7 +313,7 @@ function OpenSource() {
         <h2 className="hero-heading section-heading">{copy.openSourceHeading}</h2>
       </FadeIn>
       <div className="opensource-intro">
-        <GhostButton href={openSourceProfileUrl}>GitHub profile</GhostButton>
+        <GhostButton href={profile.github}>GitHub profile</GhostButton>
         <ScrollWordReveal text={openSourceIntro} className="opensource-intro-copy" />
       </div>
       <ScrollTimeline>
@@ -519,35 +519,41 @@ function Contact() {
         <span className="eyebrow">09 / Say hello</span>
         <h2 className="hero-heading">{copy.contactHeading}</h2>
         <div className="contact-cards">
-          <FadeIn className="contact-card email-contact-card">
-            <a className="contact-card-link" href={`mailto:${profile.email}`}>
-              <Mail size={25} aria-hidden="true" />
-              <span>{profile.email}</span>
-            </a>
-            <button
-              className="copy-email-button"
-              type="button"
-              aria-live="polite"
-              onClick={copyEmail}
-            >
-              {copyState === "copied"
-                ? "Copied"
-                : copyState === "failed"
-                  ? "Copy failed"
-                  : "Copy"}
-            </button>
-          </FadeIn>
-          <FadeIn className="contact-card" delay={0.1}>
-            <a
-              className="contact-card-link"
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Linkedin size={25} aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
-          </FadeIn>
+          {profile.socialLinks.map((social, index) => {
+            const Icon = socialIcons[social.icon];
+            const isEmail = social.icon === "mail";
+            return (
+              <FadeIn
+                className="contact-card"
+                key={social.label}
+                delay={index * 0.1}
+              >
+                <a
+                  className="contact-card-link"
+                  href={social.href}
+                  target={isEmail ? undefined : "_blank"}
+                  rel={isEmail ? undefined : "noopener noreferrer"}
+                >
+                  <Icon size={25} aria-hidden="true" />
+                  <span>{social.text}</span>
+                </a>
+                {isEmail && (
+                  <button
+                    className="copy-email-button"
+                    type="button"
+                    aria-live="polite"
+                    onClick={copyEmail}
+                  >
+                    {copyState === "copied"
+                      ? "Copied"
+                      : copyState === "failed"
+                        ? "Copy failed"
+                        : "Copy"}
+                  </button>
+                )}
+              </FadeIn>
+            );
+          })}
         </div>
         <ContactButton
           href={profile.email ? `mailto:${profile.email}` : ""}

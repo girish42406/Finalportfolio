@@ -9,8 +9,6 @@ export type Contribution = {
   status: "Open";
 };
 
-export const openSourceProfileUrl = "https://github.com/girish42406";
-
 export const openSourceIntro =
   "My open-source contributions to S-AI-Projects/sqlite: exercise verification, hints and maintenance docs. All pull requests are open for review.";
 
