@@ -453,12 +453,13 @@ a:focus-visible {
 
 .about-copy {
   position: relative;
-  max-width: 580px;
+  max-width: 640px;
   margin-top: clamp(2rem, 5vw, 4rem);
   color: #d3d4de;
-  font-size: clamp(1.35rem, 3.15vw, 2.35rem);
+  font-size: clamp(1rem, 1.9vw, 1.45rem);
   font-weight: 300;
-  line-height: 1.45;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .skills-section {
